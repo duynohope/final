@@ -1,0 +1,812 @@
+/* =======================================================
+   GRADUATION INVITATION V2
+   PART 1
+   Reset + Background + Landing + Vinyl + Effects
+=======================================================*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+
+  overflow-x: hidden;
+
+  touch-action: pan-y;
+}
+
+body {
+  font-family: "Cormorant Garamond", sans-serif;
+
+  background: url("assets/background.webp");
+
+  background-size: cover;
+
+  background-repeat: repeat-y;
+
+  background-position: center top;
+
+  overflow-x: hidden;
+
+  color: #fff;
+
+  width: 100%;
+
+  max-width: 100vw;
+
+  overflow-x: hidden;
+
+  touch-action: pan-y;
+
+  overscroll-behavior-x: none;
+}
+
+/* =======================================================
+BACKGROUND
+=======================================================*/
+
+body::before {
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(255, 255, 255, 0.08),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 65%,
+      rgba(255, 255, 255, 0.06),
+      transparent 30%
+    );
+
+  pointer-events: none;
+
+  animation: ambientGlow 12s ease-in-out infinite;
+
+  z-index: -2;
+}
+
+@keyframes ambientGlow {
+  0%,
+  100% {
+    transform: translateX(0);
+
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateX(35px);
+
+    opacity: 0.65;
+  }
+}
+
+/* =======================================================
+PARTICLES
+=======================================================*/
+
+#particles {
+  position: fixed;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+
+  border-radius: 50%;
+
+  background: white;
+
+  box-shadow:
+    0 0 4px rgba(255, 255, 255, 0.9),
+    0 0 10px rgba(255, 255, 255, 0.4);
+
+  pointer-events: none;
+}
+
+/* =======================================================
+LIGHT BEAM
+=======================================================*/
+
+#lightBeam {
+  position: fixed;
+
+  top: -120%;
+
+  left: -57%;
+
+  width: 80%;
+
+  height: 260%;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  z-index: 999;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+
+  filter: blur(38px);
+
+  transform: rotate(25deg);
+}
+
+#lightBeam.show {
+  animation: beam 0.9s linear forwards;
+}
+
+@keyframes beam {
+  from {
+    opacity: 1;
+
+    transform: translate(-150%, -150%) rotate(25deg);
+  }
+
+  to {
+    opacity: 0;
+
+    transform: translate(240%, 240%) rotate(25deg);
+  }
+}
+
+/* =======================================================
+LANDING
+=======================================================*/
+
+#landing {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  transition: 1s;
+}
+
+#landing.hide {
+  opacity: 0;
+
+  transform: scale(0.95);
+
+  filter: blur(8px);
+}
+
+.lights {
+  position: absolute;
+
+  top: -80px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: min(100%, 900px);
+
+  pointer-events: none;
+
+  animation: lightSwing 6s ease-in-out infinite;
+
+  transform-origin: top center;
+
+  z-index: 5;
+}
+
+@keyframes lightSwing {
+  0% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+
+  25% {
+    transform: translateX(-50%) rotate(0.8deg);
+  }
+
+  75% {
+    transform: translateX(-50%) rotate(-0.8deg);
+  }
+
+  100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+}
+
+/* =======================================================
+VINYL
+=======================================================*/
+
+.music-section {
+  margin-top: 460px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+}
+
+.record-player {
+  position: relative;
+
+  width: min(72vw, 430px);
+
+  aspect-ratio: 1;
+}
+
+.vinyl {
+  width: 100%;
+
+  display: block;
+
+  animation: spin 8s linear infinite;
+
+  filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.18))
+    drop-shadow(0 20px 45px rgba(0, 0, 0, 0.45));
+
+  cursor: pointer;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tonearm {
+  position: absolute;
+
+  width: 190px;
+
+  top: 2000px;
+
+  right: 10px;
+
+  transform-origin: 92% 12%;
+
+  animation: tonearmDrop 1.8s ease forwards;
+
+  z-index: 10;
+}
+
+@keyframes tonearmDrop {
+  from {
+    transform: rotate(22deg);
+  }
+
+  to {
+    transform: rotate(-3deg);
+  }
+}
+
+/* =======================================================
+VINYL INTRO
+=======================================================*/
+
+.record-player {
+  animation: dropVinyl 1.2s cubic-bezier(0.2, 1, 0.22, 1);
+}
+
+@keyframes dropVinyl {
+  0% {
+    opacity: 0;
+
+    transform: translateY(-200px) scale(0.4);
+  }
+
+  70% {
+    opacity: 1;
+
+    transform: translateY(25px) scale(1.06);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+/* =======================================================
+INPUT
+=======================================================*/
+
+.input-section {
+  width: 100%;
+
+  display: flex;
+
+  justify-content: center;
+
+  margin-top: 90px;
+}
+
+.input-wrapper {
+  position: relative;
+
+  width: min(88vw, 430px);
+}
+
+.input-bg {
+  width: 100%;
+
+  display: block;
+}
+
+#guestName {
+  position: absolute;
+
+  left: 8%;
+
+  top: 25%;
+
+  width: 84%;
+
+  height: 48%;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  text-align: center;
+
+  font-size: clamp(18px, 5vw, 26px);
+
+  font-weight: 700;
+
+  color: #533400;
+
+  font-family: "Cormorant Garamond", serif;
+}
+
+#guestName::placeholder {
+  color: #886633;
+}
+
+/* =======================================================
+STAR
+=======================================================*/
+
+.star-section {
+  margin-top: 90px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.star {
+  width: min(140px, 32vw);
+
+  cursor: pointer;
+
+  animation:
+    starFloat 3s ease-in-out infinite,
+    starGlow 2s ease-in-out infinite;
+}
+
+.star:hover {
+  transform: scale(1.08);
+}
+
+.open-tip {
+  position: relative;
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 24px;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  text-transform: uppercase;
+
+  color: #fffdf2;
+
+  -webkit-text-stroke: 0.45px rgba(18, 25, 40, 0.75);
+
+  text-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.6),
+    0 0 8px rgba(255, 255, 255, 0.8),
+    0 0 20px rgba(255, 214, 82, 0.45);
+
+  animation: glowText 2.6s ease-in-out infinite;
+}
+
+/* Quầng sáng phía sau */
+.open-tip::before {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 320px;
+  height: 90px;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 225, 120, 0.35) 0%,
+    rgba(255, 255, 255, 0.18) 35%,
+    rgba(255, 255, 255, 0.05) 60%,
+    transparent 75%
+  );
+
+  filter: blur(22px);
+
+  animation: haloGlow 3s ease-in-out infinite;
+
+  z-index: -1;
+}
+
+/* Chữ phát sáng */
+@keyframes glowText {
+  0%,
+  100% {
+    opacity: 0.75;
+
+    transform: translateY(0);
+
+    text-shadow:
+      0 0 8px rgba(255, 255, 255, 0.7),
+      0 0 16px rgba(255, 215, 0, 0.35);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform: translateY(-3px);
+
+    text-shadow:
+      0 0 12px rgba(255, 255, 255, 1),
+      0 0 24px rgba(255, 215, 0, 0.75),
+      0 0 45px rgba(255, 255, 255, 0.65);
+  }
+}
+
+/* Quầng sáng co giãn */
+@keyframes haloGlow {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.92);
+
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+
+    opacity: 1;
+  }
+}
+
+@keyframes starFloat {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes starGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px gold);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 35px gold);
+  }
+}
+
+/* =======================================================
+CARD
+=======================================================*/
+
+#cardSection {
+  min-height: 100vh;
+
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 40px 0 120px;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  background: url("assets/background.webp");
+
+  background-size: cover;
+
+  background-position: center top;
+
+  background-repeat: no-repeat;
+}
+
+#cardSection.show {
+  pointer-events: auto;
+
+  animation: dropNotebook 1.8s cubic-bezier(0.2, 1, 0.25, 1) forwards;
+}
+
+.card-wrapper {
+  position: relative;
+
+  width: min(82vw, 470px);
+
+  margin-top: 15px;
+}
+
+.card {
+  width: 100%;
+
+  display: block;
+
+  border-radius: 22px;
+
+  box-shadow:
+    0 35px 70px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+/* =======================================================
+NOTEBOOK OPEN
+=======================================================*/
+
+@keyframes dropNotebook {
+  0% {
+    opacity: 0;
+
+    transform: translateY(-900px) scale(0.35) rotate(-18deg);
+
+    filter: blur(8px);
+  }
+
+  60% {
+    opacity: 1;
+
+    transform: translateY(35px) scale(1.05) rotate(5deg);
+
+    filter: blur(0);
+  }
+
+  82% {
+    transform: translateY(-10px) scale(0.98) rotate(-2deg);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+/* =======================================================
+TITLE
+=======================================================*/
+
+.card-title {
+  display: none;
+  position: absolute;
+
+  top: 15%;
+
+  width: 100%;
+
+  text-align: center;
+
+  font-size: clamp(12px, 2vw, 16px);
+
+  letter-spacing: 2px;
+
+  color: #666;
+
+  font-weight: 600;
+}
+
+/* =======================================================
+NAME
+=======================================================*/
+
+#guestDisplay {
+  position: absolute;
+
+  left: 56.1%;
+
+  top: 60.5%; /*xuong duoi nhieu hon thi tang top*/
+
+  line-height: 1;
+
+  width: 54%;
+
+  transform: translateX(-50%) rotate(-6deg);
+
+  text-align: center;
+
+  font-size: clamp(17px, 4vw, 30px);
+
+  font-weight: 800;
+
+  color: #ffffff;
+
+  letter-spacing: 0.5px;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  text-transform: uppercase;
+
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+}
+
+/* =======================================================
+FLOWER
+=======================================================*/
+
+.flower-section {
+  margin-top: 25px;
+
+  opacity: 0;
+
+  transform: translateY(60px) scale(0.7);
+
+  transition: 1s;
+
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+}
+
+.flower-section.show {
+  opacity: 1;
+
+  transform: translateY(0) scale(1);
+}
+
+.flower {
+  width: min(170px, 36vw);
+
+  animation: flowerFloat 4s ease-in-out infinite;
+
+  cursor: pointer;
+
+  display: block;
+
+  margin: auto;
+}
+
+.flower:hover {
+  filter: drop-shadow(0 0 25px gold);
+}
+
+.flower-section p {
+  margin-top: 18px;
+
+  text-align: center;
+
+  color: white;
+
+  font-size: 17px;
+}
+
+@keyframes flowerFloat {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* =======================================================
+RESPONSIVE
+=======================================================*/
+
+@media (max-width: 768px) {
+  .music-section {
+    margin-top: 360px;
+  }
+
+  .record-player {
+    width: 82vw;
+  }
+
+  .tonearm {
+    width: 75%;
+    right: -13%;
+    top: 6%;
+  }
+
+  .input-wrapper {
+    width: 88vw;
+  }
+
+  .star {
+    width: 34vw;
+  }
+
+  .card-wrapper {
+    width: 94vw;
+  }
+
+  #guestDisplay {
+    width: 55%;
+
+    font-size: 20px;
+  }
+
+  .card-title {
+    font-size: 11px;
+    top: -45px;
+  }
+
+  .flower {
+    width: 38vw;
+  }
+}
