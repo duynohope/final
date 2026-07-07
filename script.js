@@ -290,6 +290,12 @@ openBtn.addEventListener("click", () => {
   if (guest === "") {
     guest = "Bạn";
   }
+  const lowerName = guest.toLowerCase().trim();
+
+  if (lowerName === "duy" || lowerName === "quang duy") {
+    window.location.href = "https://google.com"; /*https://duynohope.github.io/loi_nhan_cho_yennhi/*/
+    return;
+  }
 
   explodeStar();
 
