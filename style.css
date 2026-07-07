@@ -477,6 +477,30 @@ STAR
   z-index: -1;
 }
 
+.bottom-tip {
+  margin-top: 18px;
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 28px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  color: #fffdf5;
+
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(255, 220, 100, 0.45);
+
+  animation: glowText 2.6s ease-in-out infinite;
+
+  text-align: center;
+
+  text-transform: none;
+}
+
 /* Chữ phát sáng */
 @keyframes glowText {
   0%,
@@ -738,16 +762,6 @@ FLOWER
 
 .flower:hover {
   filter: drop-shadow(0 0 25px gold);
-}
-
-.flower-section p {
-  margin-top: 18px;
-
-  text-align: center;
-
-  color: white;
-
-  font-size: 17px;
 }
 
 @keyframes flowerFloat {
